@@ -1,0 +1,23 @@
+---
+import { site } from '../config/site';
+---
+
+<footer class="site-footer">
+  <div class="page site-footer__inner">
+    <div>
+      <span class="micro">{site.nameLatin} · COLOPHON</span>
+      <p class="site-footer__colophon">
+        本刊以思源宋体与思源黑体排印，拉丁文使用 Newsreader 与 Inter；
+        纸张底纹由算法生成。全文以 <a href="/rss.xml">RSS</a> 订阅为宜。
+      </p>
+    </div>
+    <nav class="site-footer__nav" aria-label="页脚导航">
+      <a href="/archive">归档</a>
+      {site.social.map((s) => <a href={s.href}>{s.label}</a>)}
+    </nav>
+  </div>
+  <div class="page site-footer__baseline micro">
+    <span>© {new Date().getFullYear()} {site.author.name} · {site.name}</span>
+    <span aria-hidden="true">SET IN TYPE, NOT IN HASTE</span>
+  </div>
+</footer>

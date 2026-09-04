@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site } from '../../config/site';
+import { getPublishedPosts, formatDate } from '../../utils/posts';
+
+const posts = await getPublishedPosts();
+
+const chapters = site.categories.map((cat) => {
+  const inCategory = posts.filter((p) => p.data.category === cat.slug);
+  return { ...cat, count: inCategory.length, recent: inCategory.slice(0, 3) };
+});
+---
+
+<BaseLayout title="分类" description="刊物的四个分辑：随笔、读书、手记、行走。">
+  <div class="page">
+    <PageHead
+      title="分类"
+      kicker="SECTIONS · 分辑"
+      description="本刊分四辑。辑是比主题词更稳定的结构：文章入辑之后，很少再改动。"
+    />
+    <div class="category-chapters">
+      {
+        chapters.map((cat) => (
+          <article class="category-chapter">
+            <div class="category-chapter__ordinal">
+              <span class="micro">{cat.ordinal}</span>
+              <span class="micro num">{cat.count} 篇</span>
+            </div>
+            <h2 class="category-chapter__name">
+              <a href={`/categories/${cat.slug}`}>{cat.name}</a>
+            </h2>
+            <p class="category-chapter__desc">{cat.description}</p>
+            {cat.recent.length > 0 && (
+              <ul class="category-chapter__recent">
+                {cat.recent.map((post) => (
+                  <li>
+                    <a href={`/blog/${post.id}`}>
+                      <span class="num">{formatDate(post.data.pubDate)}</span>
+                      <span>{post.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

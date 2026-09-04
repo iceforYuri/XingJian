@@ -1,0 +1,44 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  postCount: number;
+  latestDate?: Date;
+}
+
+const { postCount, latestDate } = Astro.props;
+---
+
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro__kicker micro" data-rise>
+    <span class="intro__seal">{site.tagline}</span>
+    <span>{site.issue.volume} · {site.issue.number}</span>
+    <span aria-hidden="true">{site.issue.year}年卷</span>
+  </div>
+  <h1 class="intro__title" id="intro-title" data-rise style="--i:1">
+    这里是<em>行间</em>——{site.author.name}的写字间，<br />字与字之间留白的地方。
+  </h1>
+  <p class="intro__bio" data-rise style="--i:2">
+    {site.author.bio}
+  </p>
+  <dl class="intro__meta" data-rise style="--i:3">
+    <div>
+      <dt class="micro">已刊出</dt>
+      <dd class="num">{postCount} 篇</dd>
+    </div>
+    {
+      latestDate && (
+        <div>
+          <dt class="micro">最近修订</dt>
+          <dd class="num">
+            {latestDate.getFullYear()} 年 {latestDate.getMonth() + 1} 月
+          </dd>
+        </div>
+      )
+    }
+    <div>
+      <dt class="micro">订阅方式</dt>
+      <dd><a href="/rss.xml">RSS</a></dd>
+    </div>
+  </dl>
+</section>

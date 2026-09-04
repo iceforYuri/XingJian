@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostIndexRow from '../../components/PostIndexRow.astro';
+import { site, getCategory } from '../../config/site';
+import { getPublishedPosts, type Post } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return site.categories.map((cat) => ({
+    params: { category: cat.slug },
+    props: {
+      posts: posts.filter((p: Post) => p.data.category === cat.slug),
+    },
+  }));
+}
+
+const { category } = Astro.params;
+const { posts } = Astro.props;
+const meta = getCategory(category);
+---
+
+<BaseLayout
+  title={`分类：${meta?.name ?? category}`}
+  description={meta?.description}
+>
+  <div class="page">
+    <PageHead
+      title={meta?.name ?? category}
+      kicker={meta ? `${meta.ordinal} · SECTION` : 'SECTION'}
+      kickerRight={`共 ${posts.length} 篇`}
+      description={meta?.description}
+    />
+    <ul class="post-index">
+      {posts.map((post: Post, i: number) => <PostIndexRow post={post} index={i} />)}
+    </ul>
+  </div>
+</BaseLayout>

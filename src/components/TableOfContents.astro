@@ -1,0 +1,57 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  id?: string;
+}
+
+const { headings, id = 'toc' } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  items.length > 0 && (
+    <nav class="toc" aria-label="文章目录" id={id}>
+      <span class="micro">目录 · CONTENTS</span>
+      <div class="toc__list">
+        {items.map((h, i) => (
+          <a href={`#${h.slug}`} data-depth={h.depth} data-toc-link>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <span>{h.text}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+  )
+}
+
+<script>
+  // 阅读进度 → 当前目录项。IntersectionObserver，低成本。
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+  if (links.length > 0) {
+    const map = new Map<string, HTMLAnchorElement[]>();
+    links.forEach((l) => {
+      const id = l.getAttribute('href')?.slice(1);
+      if (!id) return;
+      if (!map.has(id)) map.set(id, []);
+      map.get(id)!.push(l);
+    });
+    const setActive = (id: string) => {
+      links.forEach((l) => l.classList.remove('is-active'));
+      map.get(id)?.forEach((l) => l.classList.add('is-active'));
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: '-10% 0px -75% 0px' }
+    );
+    map.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+</script>

@@ -1,0 +1,34 @@
+---
+interface Item {
+  name: string;
+  href: string;
+  count: number;
+  description?: string;
+}
+
+interface Props {
+  items: Item[];
+  countLabel?: string;
+}
+
+const { items, countLabel = '篇' } = Astro.props;
+---
+
+<ul class="taxonomy-index">
+  {
+    items.map((item, i) => (
+      <li class="taxonomy-index__item">
+        <a href={item.href} style={`--i:${Math.min(i, 8)}`} data-rise>
+          <span class="taxonomy-index__no num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="taxonomy-index__name">{item.name}</span>
+          <span class="taxonomy-index__count num">
+            {item.count} {countLabel}
+          </span>
+          {item.description && (
+            <span class="taxonomy-index__desc">{item.description}</span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

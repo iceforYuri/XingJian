@@ -1,0 +1,33 @@
+---
+import type { Post } from '../utils/posts';
+
+interface Props {
+  newer?: Post;
+  older?: Post;
+}
+
+const { newer, older } = Astro.props;
+---
+
+{
+  (newer || older) && (
+    <nav class="prev-next" aria-label="上一篇与下一篇">
+      {newer ? (
+        <a href={`/blog/${newer.id}`} rel="prev">
+          <span class="prev-next__label micro">上一篇 · NEWER</span>
+          <span class="prev-next__title">{newer.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {older ? (
+        <a href={`/blog/${older.id}`} rel="next">
+          <span class="prev-next__label micro">下一篇 · OLDER</span>
+          <span class="prev-next__title">{older.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  )
+}

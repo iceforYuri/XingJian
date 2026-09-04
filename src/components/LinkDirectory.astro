@@ -1,0 +1,59 @@
+---
+import type { FriendLink } from '../data/links';
+
+interface Props {
+  links: FriendLink[];
+}
+
+const { links } = Astro.props;
+
+function hostOf(url: string) {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
+
+const statusLabel = { active: '在更', quiet: '久未更新', broken: '暂无法访问' } as const;
+---
+
+{
+  links.length === 0 ? (
+    <p class="directory-empty">这一页暂时留白——友邻名录还在誊写中。</p>
+  ) : (
+    <ul class="link-directory">
+      {links.map((link) => {
+        const status = link.status ?? 'active';
+        return (
+          <li
+            class:list={[
+              'link-directory__item',
+              status === 'broken' && 'link-directory__item--broken',
+            ]}
+          >
+            <span class="link-directory__name">
+              {status === 'broken' ? (
+                link.name
+              ) : (
+                <a href={link.url} target="_blank" rel="noopener friend">
+                  {link.name}
+                </a>
+              )}
+            </span>
+            <p class="link-directory__note">{link.note}</p>
+            <span class="link-directory__meta">
+              <span>{link.kind}</span>
+              <span class="link-directory__host">{hostOf(link.url)}</span>
+              {status !== 'active' && (
+                <span class={`link-directory__status link-directory__status--${status}`}>
+                  {statusLabel[status]}
+                </span>
+              )}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

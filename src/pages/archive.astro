@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ArchiveYearGroup from '../components/ArchiveYearGroup.astro';
+import { getPublishedPosts, groupByYear } from '../utils/posts';
+
+const posts = await getPublishedPosts();
+const years = [...groupByYear(posts).entries()].sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout
+  title="归档"
+  description="按年份编排的全部文章索引。"
+>
+  <div class="page">
+    <PageHead
+      title="归档"
+      kicker="ARCHIVE · 总目"
+      kickerRight={`共存 ${posts.length} 篇`}
+      description="全部文章按年份编排，近者在前。年份即卷号。"
+    />
+    {years.map(([year, list]) => <ArchiveYearGroup year={year} posts={list} />)}
+  </div>
+</BaseLayout>

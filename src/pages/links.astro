@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import LinkDirectory from '../components/LinkDirectory.astro';
+import { friendLinks } from '../data/links';
+---
+
+<BaseLayout
+  title="友邻"
+  description="常读的站点与推荐的书签，附一句真诚的介绍。"
+>
+  <div class="page">
+    <PageHead
+      title="友邻"
+      kicker="LINKS · 推荐目录"
+      kickerRight={`共录 ${friendLinks.length} 家`}
+      description="常读的站点。每条附一句实话，不写客套话；若地址失效，会如实标注。"
+    />
+    <LinkDirectory links={friendLinks} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+import type { Post } from '../utils/posts';
+import { formatMonthDay } from '../utils/posts';
+import { getCategory } from '../config/site';
+
+interface Props {
+  year: number;
+  posts: Post[];
+}
+
+const { year, posts } = Astro.props;
+---
+
+<section class="archive-year" aria-labelledby={`year-${year}`}>
+  <h2 class="archive-year__label" id={`year-${year}`}>
+    <span class="num">{year}</span>
+    <span class="micro">{posts.length} 篇</span>
+  </h2>
+  <ul class="post-index">
+    {
+      posts.map((post) => {
+        const category = getCategory(post.data.category);
+        return (
+          <li class="post-index-row">
+            <a href={`/blog/${post.id}`}>
+              <time class="post-index-row__date num" datetime={post.data.pubDate.toISOString()}>
+                {formatMonthDay(post.data.pubDate)}
+              </time>
+              <span class="post-index-row__body">
+                <h3 class="post-index-row__title">{post.data.title}</h3>
+              </span>
+              {category && <span class="post-index-row__cat">{category.name}</span>}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

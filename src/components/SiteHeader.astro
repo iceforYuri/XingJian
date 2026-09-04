@@ -1,0 +1,40 @@
+---
+import { site } from '../config/site';
+
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<div class="site-topline">
+  <div class="page site-topline__inner micro" aria-hidden="true">
+    <span>{site.nameLatin} · A PERSONAL PERIODICAL</span>
+    <span>{site.issue.volume} · {site.issue.number} · {site.issue.year}</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="page site-header__inner">
+    <a class="site-brand" href="/" aria-label={`${site.name} · 返回首页`}>
+      <span class="site-brand__name">{site.name}</span>
+      <span class="site-brand__latin">{site.nameLatin}</span>
+    </a>
+    <nav class="primary-nav" aria-label="主导航">
+      <ul>
+        {
+          site.nav.map((item, i) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                <span class="nav-index num">{String(i + 1).padStart(2, '0')}</span>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

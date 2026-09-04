@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  kicker?: string;
+  kickerRight?: string;
+  description?: string;
+}
+
+const { title, kicker, kickerRight, description } = Astro.props;
+---
+
+<div class="page-head">
+  {
+    (kicker || kickerRight) && (
+      <div class="page-head__kicker micro">
+        {kicker && <span>{kicker}</span>}
+        {kickerRight && <span aria-hidden="true">{kickerRight}</span>}
+      </div>
+    )
+  }
+  <h1 class="page-head__title" data-rise>{title}</h1>
+  {description && <p class="page-head__desc" data-rise style="--i:1">{description}</p>}
+</div>

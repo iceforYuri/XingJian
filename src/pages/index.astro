@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialIntro from '../components/EditorialIntro.astro';
+import PostIndexRow from '../components/PostIndexRow.astro';
+import { getPublishedPosts } from '../utils/posts';
+
+const posts = await getPublishedPosts();
+const recent = posts.slice(0, 6);
+const latestDate = posts[0]?.data.pubDate;
+---
+
+<BaseLayout>
+  <div class="page">
+    <EditorialIntro postCount={posts.length} latestDate={latestDate} />
+
+    <section aria-labelledby="recent-heading">
+      <div class="section-head">
+        <h2 class="section-head__title" id="recent-heading">
+          近期刊出 <span class="micro">RECENT</span>
+        </h2>
+        <a class="section-head__more" href="/archive">全部归档 →</a>
+      </div>
+      <ul class="post-index">
+        {recent.map((post, i) => <PostIndexRow post={post} index={i} />)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

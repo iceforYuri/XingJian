@@ -1,0 +1,62 @@
+---
+import type { Post } from '../utils/posts';
+import { formatDate } from '../utils/posts';
+import { getCategory } from '../config/site';
+
+interface Props {
+  post: Post;
+  words: number;
+}
+
+const { post, words } = Astro.props;
+const category = getCategory(post.data.category);
+---
+
+<aside class="article-meta" aria-label="文章信息">
+  <span class="micro">题录 · IMPRINT</span>
+  <dl>
+    <div class="article-meta__row">
+      <dt class="micro">刊出日期</dt>
+      <dd class="num">{formatDate(post.data.pubDate)}</dd>
+    </div>
+    {
+      post.data.updatedDate && (
+        <div class="article-meta__row">
+          <dt class="micro">修订日期</dt>
+          <dd class="num">{formatDate(post.data.updatedDate)}</dd>
+        </div>
+      )
+    }
+    {
+      category && (
+        <div class="article-meta__row">
+          <dt class="micro">所属辑别</dt>
+          <dd>
+            <a href={`/categories/${category.slug}`}>
+              {category.ordinal} · {category.name}
+            </a>
+          </dd>
+        </div>
+      )
+    }
+    {
+      post.data.tags.length > 0 && (
+        <div class="article-meta__row">
+          <dt class="micro">主题词</dt>
+          <dd>
+            {post.data.tags.map((tag, i) => (
+              <>
+                <a href={`/tags/${encodeURIComponent(tag)}`}>{tag}</a>
+                {i < post.data.tags.length - 1 && <span aria-hidden="true"> · </span>}
+              </>
+            ))}
+          </dd>
+        </div>
+      )
+    }
+    <div class="article-meta__row">
+      <dt class="micro">篇幅</dt>
+      <dd class="num">约 {words.toLocaleString('zh-Hans-CN')} 字</dd>
+    </div>
+  </dl>
+</aside>

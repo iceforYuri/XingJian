@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostIndexRow from '../../components/PostIndexRow.astro';
+import { getPublishedPosts, buildTagIndex } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return buildTagIndex(posts).map((tag) => ({
+    params: { tag: tag.name },
+    props: { entry: tag },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<BaseLayout
+  title={`标签：${entry.name}`}
+  description={`主题词「${entry.name}」下的 ${entry.count} 篇文章。`}
+>
+  <div class="page">
+    <PageHead
+      title={entry.name}
+      kicker="TAG · 主题词"
+      kickerRight={`共 ${entry.count} 篇`}
+    />
+    <ul class="post-index">
+      {entry.posts.map((post, i) => <PostIndexRow post={post} index={i} />)}
+    </ul>
+  </div>
+</BaseLayout>

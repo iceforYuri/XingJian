@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="缺页" description="你要找的页面不在本刊的任何一卷里。" noindex>
+  <div class="page">
+    <section class="missing">
+      <p class="micro" data-rise>ERRATA · 勘误</p>
+      <h1 class="missing__code" data-rise style="--i:1">四〇<span>四</span></h1>
+      <p class="missing__note" data-rise style="--i:2">此页付缺。</p>
+      <p class="missing__desc" data-rise style="--i:3">
+        像旧书里被撕去的一页，这个地址对应的文字从未付印，或已在某次修订中撤下。
+        你可以回到总目，重新查找。
+      </p>
+      <nav class="missing__links" data-rise style="--i:4" aria-label="继续浏览">
+        <a href="/">回到首页</a>
+        <a href="/archive">翻阅归档</a>
+        <a href="/tags">查主题词</a>
+      </nav>
+    </section>
+  </div>
+</BaseLayout>

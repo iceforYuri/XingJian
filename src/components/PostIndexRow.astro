@@ -1,0 +1,31 @@
+---
+import type { Post } from '../utils/posts';
+import { formatDate } from '../utils/posts';
+import { getCategory } from '../config/site';
+
+interface Props {
+  post: Post;
+  index: number;
+  showExcerpt?: boolean;
+}
+
+const { post, index, showExcerpt = true } = Astro.props;
+const category = getCategory(post.data.category);
+---
+
+<li class="post-index-row">
+  <a href={`/blog/${post.id}`} style={`--i:${Math.min(index, 8)}`} data-rise>
+    <span class="post-index-row__no num">{String(index + 1).padStart(2, '0')}</span>
+    <time class="post-index-row__date num" datetime={post.data.pubDate.toISOString()}>
+      {formatDate(post.data.pubDate)}
+    </time>
+    <span class="post-index-row__body">
+      <h3 class="post-index-row__title">{post.data.title}</h3>
+      {showExcerpt && <p class="post-index-row__excerpt">{post.data.description}</p>}
+      <span class="post-index-row__meta micro">
+        {category && <span>{category.name}</span>}
+        {post.data.tags.slice(0, 3).map((t) => <span>#{t}</span>)}
+      </span>
+    </span>
+  </a>
+</li>
